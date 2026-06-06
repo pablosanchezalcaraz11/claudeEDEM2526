@@ -1,0 +1,8 @@
+aerodrome:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: aerodrome.duckdb
+      schema: dbt_aerodrome
+      threads: 1

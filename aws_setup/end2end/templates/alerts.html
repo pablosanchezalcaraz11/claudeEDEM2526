@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block content %}
+
+<div class="page-header d-flex justify-content-between align-items-start">
+  <div>
+    <h1>Alerts</h1>
+    <p>{{ alerts|length }} active alert{% if alerts|length != 1 %}s{% endif %} detected</p>
+  </div>
+  {% if dbt_active %}
+  <span style="background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; font-size:.78rem; font-weight:600; padding:5px 12px; border-radius:20px; display:flex; align-items:center; gap:6px;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    Powered by dbt
+  </span>
+  {% else %}
+  <span style="background:#f8fafc; border:1px solid #e2e8f0; color:#64748b; font-size:.78rem; font-weight:600; padding:5px 12px; border-radius:20px;">
+    Python fallback
+  </span>
+  {% endif %}
+</div>
+
+{% if alerts %}
+  {% set danger_alerts  = alerts | selectattr("level", "equalto", "danger")  | list %}
+  {% set warning_alerts = alerts | selectattr("level", "equalto", "warning") | list %}
+
+  {% if danger_alerts %}
+  <div class="card mb-3">
+    <div class="card-header-custom">
+      <h5><i class="bi bi-exclamation-octagon-fill text-danger me-2"></i>Critical</h5>
+      <span style="background:#fef2f2; color:#dc2626; font-size:.78rem; font-weight:600; padding:3px 10px; border-radius:20px;">{{ danger_alerts|length }}</span>
+    </div>
+    <div class="p-3">
+      {% for alert in danger_alerts %}
+        <div class="alert-item danger">
+          <i class="bi bi-exclamation-octagon-fill alert-icon"></i>
+          <span class="alert-text">{{ alert.message }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if warning_alerts %}
+  <div class="card mb-3">
+    <div class="card-header-custom">
+      <h5><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Warnings</h5>
+      <span style="background:#fffbeb; color:#d97706; font-size:.78rem; font-weight:600; padding:3px 10px; border-radius:20px;">{{ warning_alerts|length }}</span>
+    </div>
+    <div class="p-3">
+      {% for alert in warning_alerts %}
+        <div class="alert-item warning">
+          <i class="bi bi-exclamation-triangle-fill alert-icon"></i>
+          <span class="alert-text">{{ alert.message }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+{% else %}
+  <div class="card">
+    <div class="empty-state">
+      <i class="bi bi-check-circle text-success" style="font-size:3rem;"></i>
+      <p style="font-size:1rem; font-weight:500; color:#0f172a; margin-top:8px;">All clear</p>
+      <p style="color:#64748b;">No alerts detected. Everything looks good.</p>
+    </div>
+  </div>
+{% endif %}
+
+{% endblock %}

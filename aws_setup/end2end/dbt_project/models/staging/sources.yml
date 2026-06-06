@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: main
+    description: Raw tables loaded from Jacinto's notebooks
+    tables:
+      - name: airplanes
+        description: Aircraft registered in the hangars
+      - name: flights
+        description: Flights that have landed or departed
+      - name: passengers
+        description: Passengers registered at the aerodrome
+      - name: flight_passengers
+        description: Boarding status of passengers per flight

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Flights{% endblock %}
+{% block content %}
+
+<div class="page-header d-flex justify-content-between align-items-start">
+  <div>
+    <h1>Flights</h1>
+    <p>{{ flights|length }} flight{% if flights|length != 1 %}s{% endif %} registered</p>
+  </div>
+  <a href="/register/flight" class="btn-primary-custom">
+    <i class="bi bi-plus-lg"></i> New Flight
+  </a>
+</div>
+
+<div class="card">
+  {% if flights %}
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>Flight ID</th>
+          <th>Route</th>
+          <th>Airplane</th>
+          <th>Arrival</th>
+          <th>Departure</th>
+          <th>Seats</th>
+          <th>Fuel (L)</th>
+          <th>Passengers</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for flight in flights %}
+        {% set airplane = airplane_map.get(flight.plateNumber) %}
+        <tr>
+          <td><strong style="color:#1e40af;">{{ flight.flightId }}</strong></td>
+          <td>
+            <span style="color:#0f172a; font-weight:500;">{{ flight.origin }}</span>
+            <i class="bi bi-arrow-right mx-1 text-muted" style="font-size:.75rem;"></i>
+            <span style="color:#0f172a; font-weight:500;">{{ flight.destination }}</span>
+          </td>
+          <td><span class="badge-boarded">{{ flight.plateNumber }}</span></td>
+          <td style="color:#64748b; font-size:.82rem;">{{ flight.arrivalTime }}</td>
+          <td style="color:#64748b; font-size:.82rem;">{{ flight.departureTime }}</td>
+          <td>
+            <span style="font-weight:600;">{{ flight.occupiedSeats }}</span>
+            {% if airplane %}<span style="color:#94a3b8;"> / {{ airplane.capacity }}</span>{% endif %}
+          </td>
+          <td>
+            <span style="font-weight:600;">{{ flight.fuelConsumption }}</span>
+            {% if airplane %}<span style="color:#94a3b8;"> / {{ airplane.fuel_capacity }}</span>{% endif %}
+          </td>
+          <td>
+            {% for pid, status in flight.passengerIds %}
+              <span class="{% if status == 'Boarded' %}badge-boarded{% else %}badge-cancelled{% endif %} me-1">
+                {{ pid }}
+              </span>
+            {% endfor %}
+            {% if not flight.passengerIds %}
+              <span style="color:#94a3b8; font-size:.8rem;">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <i class="bi bi-airplane"></i>
+    <p>No flights registered yet. <a href="/register/flight">Add the first one.</a></p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

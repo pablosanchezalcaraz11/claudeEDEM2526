@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}New Flight{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Register Flight</h1>
+  <p>Log a new landing or departure</p>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card p-4">
+      <form method="POST">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Flight ID</label>
+            <input type="text" name="flightId" class="form-control" placeholder="FL-2025-003" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Airplane</label>
+            <select name="plateNumber" class="form-select" required>
+              <option value="">Select airplane...</option>
+              {% for airplane in airplanes %}
+                <option value="{{ airplane.plateNumber }}">{{ airplane.plateNumber }} — {{ airplane.type }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Origin</label>
+            <input type="text" name="origin" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Destination</label>
+            <input type="text" name="destination" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Arrival Time</label>
+            <input type="datetime-local" name="arrivalTime" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Departure Time</label>
+            <input type="datetime-local" name="departureTime" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Occupied Seats</label>
+            <input type="number" name="occupiedSeats" class="form-control" min="0" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Fuel Consumption (L)</label>
+            <input type="number" name="fuelConsumption" class="form-control" min="0" required>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn-primary-custom">
+            <i class="bi bi-check-lg"></i> Register
+          </button>
+          <a href="/flights" class="btn-secondary-custom">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

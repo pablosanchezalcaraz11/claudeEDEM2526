@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p>Welcome back. Here's what's happening at the aerodrome.</p>
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#eff6ff;">
+        <i class="bi bi-airplane text-primary"></i>
+      </div>
+      <div class="stat-value">{{ flights|length }}</div>
+      <div class="stat-label">Total Flights</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#f0fdf4;">
+        <i class="bi bi-tools" style="color:#16a34a;"></i>
+      </div>
+      <div class="stat-value">{{ airplanes|length }}</div>
+      <div class="stat-label">Airplanes</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#faf5ff;">
+        <i class="bi bi-people" style="color:#7c3aed;"></i>
+      </div>
+      <div class="stat-value">{{ passengers|length }}</div>
+      <div class="stat-label">Passengers</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:{% if alerts %}#fef2f2{% else %}#f0fdf4{% endif %};">
+        <i class="bi bi-bell{% if not alerts %}-slash{% endif %}" style="color:{% if alerts %}#dc2626{% else %}#16a34a{% endif %};"></i>
+      </div>
+      <div class="stat-value" style="color:{% if alerts %}#dc2626{% else %}#16a34a{% endif %};">{{ alerts|length }}</div>
+      <div class="stat-label">Active Alerts</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <!-- Alerts panel -->
+  <div class="col-md-5">
+    <div class="card h-100">
+      <div class="card-header-custom">
+        <h5><i class="bi bi-bell me-2 text-danger"></i>Active Alerts</h5>
+        <a href="/alerts" class="btn-secondary-custom" style="padding:4px 10px; font-size:.8rem;">View all</a>
+      </div>
+      <div class="p-3">
+        {% if alerts %}
+          {% for alert in alerts %}
+            <div class="alert-item {{ alert.level }}">
+              <i class="bi bi-{% if alert.level == 'danger' %}exclamation-octagon-fill{% else %}exclamation-triangle-fill{% endif %} alert-icon"></i>
+              <span class="alert-text">{{ alert.message }}</span>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty-state">
+            <i class="bi bi-check-circle text-success"></i>
+            <p>No alerts. All systems normal.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent flights -->
+  <div class="col-md-7">
+    <div class="card h-100">
+      <div class="card-header-custom">
+        <h5><i class="bi bi-airplane me-2 text-primary"></i>Recent Flights</h5>
+        <a href="/flights" class="btn-secondary-custom" style="padding:4px 10px; font-size:.8rem;">View all</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead>
+            <tr>
+              <th>Flight</th>
+              <th>Route</th>
+              <th>Airplane</th>
+              <th>Departure</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for flight in flights[-5:]|reverse %}
+            <tr>
+              <td><strong>{{ flight.flightId }}</strong></td>
+              <td>{{ flight.origin }} → {{ flight.destination }}</td>
+              <td><span class="badge-boarded">{{ flight.plateNumber }}</span></td>
+              <td style="color:#64748b; font-size:.82rem;">{{ flight.departureTime }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
